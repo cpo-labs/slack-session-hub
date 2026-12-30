@@ -1,0 +1,15 @@
+{
+  "capture": {
+    "im": false,
+    "mpim": false,
+    "mentions": true,
+    "ownThreads": true,
+    "small": 0,
+    "watchlist": []
+  },
+  "triage": {
+    "dmUnansweredHours": 4,
+    "mentionUnansweredHours": 8
+  },
+  "dbPath": "~/.slack-hub/inbox.db"
+}

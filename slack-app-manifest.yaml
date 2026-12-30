@@ -1,0 +1,38 @@
+# Manifest for your personal Slack app: https://api.slack.com/apps -> Create New App -> From a manifest -> YAML.
+# Only user scopes: the app acts as you and sees exactly what you see. Nobody else in the workspace has to install it.
+display_information:
+  name: slack-session-hub
+  description: Personal command line access to my own Slack account
+oauth_config:
+  scopes:
+    user:
+      - channels:history  # read messages in public channels (history, live events, catch-up)
+      - groups:history    # the same for private channels you are in
+      - im:history        # the same for your DMs
+      - mpim:history      # the same for your group DMs
+      - channels:read     # find channels by name, see members, get join and leave events
+      - groups:read       # the same for private channels
+      - im:read           # list your DMs, so that catch-up knows them
+      - mpim:read         # the same for group DMs
+      - users:read        # turn user IDs into names, and names into IDs for mentions
+      - search:read       # search, and find what was missed during an outage
+      - chat:write        # send a message as you (only after your confirmation)
+      - im:write          # open a DM for "send @person", set your read position in DMs
+      # Optional. Remove the "#" only if you want the command:
+      # - channels:write  # channel create, archive, invite; read position in public channels
+      # - groups:write    # the same for private channels
+      # - mpim:write      # read position in group DMs
+settings:
+  event_subscriptions:
+    user_events:
+      - message.channels       # live messages in public channels
+      - message.groups         # live messages in private channels
+      - message.im             # live DMs (stored only if capture.im is true)
+      - message.mpim           # live group DMs (stored only if capture.mpim is true)
+      - member_joined_channel  # notice when the size of a channel changes
+      - member_left_channel
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true    # the daemon connects out to Slack, no public address needed
+  token_rotation_enabled: false
